@@ -1,31 +1,12 @@
-"use client";
-
-import {useState} from "react";
 
 import HeroSection from "@/components/HeroSection";
-import PetGrid from "@/components/PetGrid";
-import FilterButtons, { Category } from "@/components/FilterButtons";
-import {pets, Pet} from "@/data/pets";
+import PetFilter from "@/components/PetFilter";
 
 export default function Page() {
-  const [filteredPets, setFilteredPets] = useState<Pet[]>(pets);
-
-  const handleFilterChange = (category: Category) => {
-    const filtered = pets.filter((pet) => {
-      if (category === "Все") return true;
-      if (category === "Кошки") return pet.species === "cat";
-      if (category === "Собаки") return pet.species === "dog";
-      return true;
-    });
-    setFilteredPets(filtered);
-  };
-  return (
-    <div className="space-y-6 sm:space-y-8">
-    <HeroSection></HeroSection>
-    <FilterButtons onFilterChange={handleFilterChange}></FilterButtons>
-    <PetGrid pets={filteredPets}></PetGrid>
-    </div>
-  )
+    return (
+        <div className="space-y-6 sm:space-y-8">
+            <HeroSection />
+            <PetFilter />
+        </div>
+    );
 }
-
-
