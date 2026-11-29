@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "33af924c-4fa2-48ff-8349-8dac5084a2a5",
+  "id": "0e453b78-a587-446c-b0d3-003ab10106a6",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "adoption_applications": {
@@ -298,7 +298,7 @@
           "name": "is_published",
           "type": "integer",
           "primaryKey": false,
-          "notNull": true,
+          "notNull": false,
           "autoincrement": false,
           "default": false
         },
@@ -306,7 +306,7 @@
           "name": "created_at",
           "type": "text",
           "primaryKey": false,
-          "notNull": true,
+          "notNull": false,
           "autoincrement": false,
           "default": "(CURRENT_TIMESTAMP)"
         },
@@ -314,7 +314,7 @@
           "name": "updated_at",
           "type": "text",
           "primaryKey": false,
-          "notNull": true,
+          "notNull": false,
           "autoincrement": false,
           "default": "(CURRENT_TIMESTAMP)"
         }
@@ -373,7 +373,7 @@
         },
         "age": {
           "name": "age",
-          "type": "integer",
+          "type": "text",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
@@ -411,7 +411,7 @@
           "name": "created_at",
           "type": "text",
           "primaryKey": false,
-          "notNull": true,
+          "notNull": false,
           "autoincrement": false,
           "default": "(CURRENT_TIMESTAMP)"
         },
@@ -419,7 +419,7 @@
           "name": "updated_at",
           "type": "text",
           "primaryKey": false,
-          "notNull": true,
+          "notNull": false,
           "autoincrement": false,
           "default": "(CURRENT_TIMESTAMP)"
         }
@@ -706,14 +706,6 @@
           "name": "volunteer_applications_email_unique",
           "columns": [
             "email"
-          ],
-          "isUnique": true
-        },
-        "user_shelter_unique": {
-          "name": "user_shelter_unique",
-          "columns": [
-            "user_id",
-            "shelter_id"
           ],
           "isUnique": true
         }
