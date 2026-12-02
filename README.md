@@ -1,5 +1,5 @@
 # Hopet - Сайт помощи приютам и поиска домов для животных
-<img src="/public/logo.svg" alt="Логотип" width="360">
+<img src="/public/logo.svg" alt="Логотип" width="360" /> 
 ## Проект открыт для сотрудничества с волонтерами и приютами Великого Новгорода
 
 Created by NovSU students.
