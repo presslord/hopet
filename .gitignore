@@ -35,6 +35,9 @@ yarn-error.log*
 
 #db files idk but it should be here for some reason
 data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.db-journal
 
 # vercel
 .vercel
