@@ -40,3 +40,8 @@ export async function stats(shelter_id: number) {
     .where(eq(shelters.id, shelter_id)).groupBy(shelters.id);
   return result[0] || null;
 }
+
+//getPublishedShelters
+export async function getPublishedShelters() {
+   return await db.select().from(shelters).where(eq(shelters.is_published, true));
+}
