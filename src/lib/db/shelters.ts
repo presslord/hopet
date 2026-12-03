@@ -9,36 +9,36 @@ export async function getShelters() {
 
 //getBySlug 
 export async function getShelterBySlug(slug: string) {
-  const result = await db.select().from(shelters).where(eq(shelters.slug, slug));
-  return result[0] || null;
+  const [result] = await db.select().from(shelters).where(eq(shelters.slug, slug));
+  return result ?? null;
 }
 
 //create 
 export async function createShelter(data: typeof shelters.$inferInsert) {
   const [newShelter] = await db.insert(shelters).values(data).returning();
-  return newShelter;
+  return newShelter ?? null;
 }
 
 //update
-export async function updateShelter(id: number, data: typeof shelters.$inferInsert) {
+export async function updateShelter(id: number, data: Partial<typeof shelters.$inferInsert>) {
   const [updated] = await db.update(shelters).set(data).where(eq(shelters.id, id)).returning();
-  return updated;
+  return updated ?? null;
 }
 
 //publish
 export async function publish(id: number) {
   const [shelter] = await db.update(shelters).set({is_published: true}).where(eq(shelters.id, id)).returning();
-  return shelter;
+  return shelter ?? null;
 }
 
 //stats
 export async function stats(shelter_id: number) {
-  const result = await db.select({petCount: sql<number>`count(${pets.id})`, volunteerCount: sql<number>`count(${volunteers.id})`})
+  const [result] = await db.select({petCount: sql<number>`count(distinct ${pets.id})`, volunteerCount: sql<number>`count(distinct ${volunteers.id})`})
     .from(shelters)
     .leftJoin(pets, eq(pets.shelter_id, shelter_id))
     .leftJoin(volunteers, eq(volunteers.shelter_id, shelter_id))
     .where(eq(shelters.id, shelter_id)).groupBy(shelters.id);
-  return result[0] || null;
+  return result ?? null;
 }
 
 //getPublishedShelters
