@@ -32,12 +32,13 @@ export async function publish(id: number) {
 }
 
 //stats
-export async function stats(shelter_id: number) {
-  const [result] = await db.select({petCount: sql<number>`count(distinct ${pets.id})`, volunteerCount: sql<number>`count(distinct ${volunteers.id})`})
+export async function stats(shelterId: number) {
+  const [result] = await db.select({
+      petCount: sql<number>`(select count(*) from ${pets} where ${pets.shelter_id} = ${shelters.id})`,
+      volunteerCount: sql<number>`(select count(*) from ${volunteers} where ${volunteers.shelter_id} = ${shelters.id})`,
+    })
     .from(shelters)
-    .leftJoin(pets, eq(pets.shelter_id, shelter_id))
-    .leftJoin(volunteers, eq(volunteers.shelter_id, shelter_id))
-    .where(eq(shelters.id, shelter_id)).groupBy(shelters.id);
+    .where(eq(shelters.id, shelterId));
   return result ?? null;
 }
 
