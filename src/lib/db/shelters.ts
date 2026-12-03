@@ -45,8 +45,3 @@ export async function stats(shelter_id: number) {
 export async function getPublishedShelters() {
    return await db.select().from(shelters).where(eq(shelters.is_published, true));
 }
-
-//getPublishedShelters
-export async function getPublishedShelters() {
-   return await db.select().from(shelters).where(eq(shelters.is_published, true));
-}
