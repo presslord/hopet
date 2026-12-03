@@ -1,6 +1,6 @@
 import { db } from './index';
 import { pets, shelters } from './schema';
-import { eq, and, count } from 'drizzle-orm';
+import { eq, and, count, desc } from 'drizzle-orm';
 
 export interface GetPetsParams {
     species?: string;
@@ -19,6 +19,10 @@ export async function getPets({
     page = 1,
     limit = 10,
 }: GetPetsParams) {
+
+    page = Number.isFinite(page) ? Math.max(1, Math.floor(page)) : 1;
+    limit = Number.isFinite(limit) ? Math.min(Math.max(1, Math.floor(limit)), 100) : 10;
+    
     const offset = (page - 1) * limit;
     const conditions = [];
 
@@ -57,7 +61,7 @@ export async function getPets({
     .from(pets)
     .leftJoin(shelters, eq(pets.shelter_id, shelters.id))
     .where(whereClause)
-    .orderBy(pets.created_at)
+    .orderBy(desc(pets.created_at), desc(pets.id))
     .limit(limit)
     .offset(offset);
 
