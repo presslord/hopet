@@ -57,6 +57,7 @@ export async function getPets({
     .from(pets)
     .leftJoin(shelters, eq(pets.shelter_id, shelters.id))
     .where(whereClause)
+    .orderBy(pets.created_at)
     .limit(limit)
     .offset(offset);
 
