@@ -97,6 +97,9 @@ export function getPets({
     .get();
     
     const total = countResult?.total || 0;
+    .orderBy(desc(pets.created_at), desc(pets.id))
+    .limit(limit)
+    .offset(offset);
 
     const data = db
         .select({
