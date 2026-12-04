@@ -1,5 +1,6 @@
+import { getAdoptionApplicationsByPetId } from './bids';
 import { db } from './index';
-import { pets, shelters } from './schema';
+import { pets, shelters, pet_media } from './schema';
 import { eq, and, count, desc } from 'drizzle-orm';
 
 export interface GetPetsParams {
@@ -11,7 +12,52 @@ export interface GetPetsParams {
     limit?: number;
 }
 
-export async function getPets({
+export function createPet(data: typeof pets.$inferInsert) {
+  const newPet = db.insert(pets).values(data).returning().get();
+  return newPet;
+}
+
+export function updatePet(id: number, data: Partial <typeof pets.$inferInsert>) {
+  const updated = db.update(pets).set(data).where(eq(pets.id, id)).returning().get();
+  return updated;
+}
+
+export function deletePet(id: number) {
+    const pet = db.select({id: pets.id, status:pets.status})
+    .from(pets)
+    .where(eq(pets.id, id))
+    .get(); 
+    if (!pet) throw new Error("Pet not found");
+
+    const applications = getAdoptionApplicationsByPetId(id);
+    
+    if (applications.length > 0) {
+        const archived = db.update(pets).set({ status: "archived" }).where(eq(pets.id, id)).returning().get();
+        return archived;
+    }
+    const deleted = db.delete(pets).where(eq(pets.id, id)).returning().get();
+    return deleted;
+}
+
+export function getPetById(id: number) {
+    const result = db.select({ pet: pets, shelter: shelters })
+    .from(pets)
+    .leftJoin(shelters, eq(pets.shelter_id, shelters.id))
+    .where(eq(pets.id, id))
+    .get();
+
+    if (!result) return null;
+
+    const media = db.select()
+    .from(pet_media)
+    .where(eq(pet_media.pet_id, id))
+    .orderBy(pet_media.sort_order)
+    .all();
+
+    return { ...result.pet, shelter: result.shelter, media };
+}
+
+export function getPets({
     species,
     shelterId,
     shelterSlug,
@@ -43,29 +89,28 @@ export async function getPets({
 
     const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
 
-    const countQuery = db
+    const countResult = db
     .select({ total: count() })
     .from(pets)
     .leftJoin(shelters, eq(pets.shelter_id, shelters.id))
-    .where(whereClause);
-
-    const [countResult] = await countQuery;
+    .where(whereClause)
+    .get();
+    
     const total = countResult?.total || 0;
 
-    const dataQuery = db
-    .select({
-        pet: pets,
-        shelterName: shelters.name,
-        shelterSlug: shelters.slug,
-    })
-    .from(pets)
-    .leftJoin(shelters, eq(pets.shelter_id, shelters.id))
-    .where(whereClause)
-    .orderBy(desc(pets.created_at), desc(pets.id))
-    .limit(limit)
-    .offset(offset);
-
-    const data = await dataQuery;
+    const data = db
+        .select({
+            pet: pets,
+            shelterName: shelters.name,
+            shelterSlug: shelters.slug,
+        })
+        .from(pets)
+        .leftJoin(shelters, eq(pets.shelter_id, shelters.id))
+        .where(whereClause)
+        .orderBy(desc(pets.created_at), desc(pets.id))
+        .limit(limit)
+        .offset(offset)
+        .all();
 
     return {
         data,
