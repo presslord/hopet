@@ -65,12 +65,11 @@ export function getPets({
     page = 1,
     limit = 10,
 }: GetPetsParams) {
-
     page = Number.isFinite(page) ? Math.max(1, Math.floor(page)) : 1;
     limit = Number.isFinite(limit) ? Math.min(Math.max(1, Math.floor(limit)), 100) : 10;
-    
+
     const offset = (page - 1) * limit;
-    const conditions = [];
+    const conditions: any[] = [];
 
     if (species && species !== 'Все') {
         const speciesValue = species === 'Кошки' ? 'cat' : species === 'Собаки' ? 'dog' : species;
@@ -90,16 +89,13 @@ export function getPets({
     const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
 
     const countResult = db
-    .select({ total: count() })
-    .from(pets)
-    .leftJoin(shelters, eq(pets.shelter_id, shelters.id))
-    .where(whereClause)
-    .get();
-    
+        .select({ total: count() })
+        .from(pets)
+        .leftJoin(shelters, eq(pets.shelter_id, shelters.id))
+        .where(whereClause)
+        .get();
+
     const total = countResult?.total || 0;
-    .orderBy(desc(pets.created_at), desc(pets.id))
-    .limit(limit)
-    .offset(offset);
 
     const data = db
         .select({
