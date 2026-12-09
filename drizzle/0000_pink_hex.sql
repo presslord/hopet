@@ -40,9 +40,9 @@ CREATE TABLE `shelters` (
 	`email` text NOT NULL,
 	`logo_url` text,
 	`cover_url` text,
-	`is_published` integer DEFAULT false NOT NULL,
-	`created_at` text DEFAULT (CURRENT_TIMESTAMP) NOT NULL,
-	`updated_at` text DEFAULT (CURRENT_TIMESTAMP) NOT NULL
+	`is_published` integer DEFAULT false,
+	`created_at` text DEFAULT (CURRENT_TIMESTAMP),
+	`updated_at` text DEFAULT (CURRENT_TIMESTAMP)
 );
 --> statement-breakpoint
 CREATE UNIQUE INDEX `shelters_slug_unique` ON `shelters` (`slug`);--> statement-breakpoint
@@ -52,13 +52,13 @@ CREATE TABLE `pets` (
 	`name` text NOT NULL,
 	`species` text NOT NULL,
 	`breed` text,
-	`age` integer,
+	`age` text,
 	`gender` text,
 	`size` text,
 	`description` text,
 	`status` text DEFAULT 'available' NOT NULL,
-	`created_at` text DEFAULT (CURRENT_TIMESTAMP) NOT NULL,
-	`updated_at` text DEFAULT (CURRENT_TIMESTAMP) NOT NULL,
+	`created_at` text DEFAULT (CURRENT_TIMESTAMP),
+	`updated_at` text DEFAULT (CURRENT_TIMESTAMP),
 	FOREIGN KEY (`shelter_id`) REFERENCES `shelters`(`id`) ON UPDATE no action ON DELETE cascade,
 	CONSTRAINT "pet_status_check" CHECK("pets"."status" IN ('available', 'pending', 'adopted', 'archived'))
 );
@@ -102,5 +102,4 @@ CREATE TABLE `volunteer_applications` (
 	FOREIGN KEY (`shelter_id`) REFERENCES `shelters`(`id`) ON UPDATE no action ON DELETE no action
 );
 --> statement-breakpoint
-CREATE UNIQUE INDEX `volunteer_applications_email_unique` ON `volunteer_applications` (`email`);--> statement-breakpoint
-CREATE UNIQUE INDEX `user_shelter_unique` ON `volunteer_applications` (`user_id`,`shelter_id`);
+CREATE UNIQUE INDEX `volunteer_applications_email_unique` ON `volunteer_applications` (`email`);
