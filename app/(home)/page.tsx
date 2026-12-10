@@ -1,4 +1,3 @@
-
 import HeroSection from "@/components/HeroSection";
 import PetFilter from "@/components/PetFilter";
 

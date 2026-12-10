@@ -1,5 +1,5 @@
-import { PetsPageSkeleton } from "@/components/PageSkeletons";
+import { PetProfileSkeleton } from "@/components/PageSkeletons";
 
 export default function Loading() {
-  return <PetsPageSkeleton />;
+    return <PetProfileSkeleton />;
 }
