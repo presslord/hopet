@@ -20,6 +20,7 @@ type NewUserInput = {
   shelter_id?: number | null;
 };
 
+// Создание нового пользователя
 export async function createUser(data: NewUserInput) {
     const email = data.email.trim().toLowerCase();
     const password_hash = await hashPassword(data.password);
@@ -36,6 +37,7 @@ export async function createUser(data: NewUserInput) {
     return newUser ?? null;
 }
 
+// аутентификация пользователя (проверка пароля)
 export async function authenticateUser(email: string, password: string) {
   const user = await findByEmail(email);
   if (!user) return null;
@@ -53,16 +55,19 @@ export async function authenticateUser(email: string, password: string) {
   };
 }
 
+// Обновление пользователя
 export async function updateUser(id: number, data: Partial<typeof users.$inferInsert>) {
   const [updated] = await db.update(users).set(data).where(eq(users.id, id)).returning();
   return updated ?? null;
 }
 
+// Поиск пользователя по email
 export async function findByEmail(email: string) {
     const [result] = await db.select().from(users).where(eq(users.email, email));
     return result ?? null;
 }
 
+// Поиск пользователя по id
 export async function findById(id: number) {
   const [user] = await db
     .select({
