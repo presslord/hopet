@@ -1,5 +1,5 @@
-import { SheltersPageSkeleton } from "@/components/PageSkeletons";
+import { ShelterProfileSkeleton } from "@/components/PageSkeletons";
 
 export default function Loading() {
-  return <SheltersPageSkeleton />;
+    return <ShelterProfileSkeleton />;
 }
