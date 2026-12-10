@@ -16,3 +16,19 @@ export async function findByEmail(email: string) {
     const [result] = await db.select().from(users).where(eq(users.email, email));
     return result ?? null;
 }
+
+export async function findById(id: number) {
+  const [user] = await db
+    .select({
+      id: users.id,
+      email: users.email,
+      displayName: users.display_name,
+      role: users.role,
+      shelterId: users.shelter_id,
+    })
+    .from(users)
+    .where(eq(users.id, id))
+    .limit(1);
+
+  return user ?? null;
+}
