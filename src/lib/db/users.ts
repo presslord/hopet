@@ -1,10 +1,56 @@
 import { db } from './index';
 import { eq } from 'drizzle-orm';
 import { users } from './schema';
+import { hashPassword, verifyPassword } from './password';
 
-export async function createUser(data: typeof users.$inferInsert) {
-    const [newUser] = await db.insert(users).values(data).returning();
+const publicUserColumns = {
+  id: users.id,
+  email: users.email,
+  display_name: users.display_name,
+  role: users.role,
+  shelter_id: users.shelter_id,
+  created_at: users.created_at,
+};
+
+type NewUserInput = {
+  email: string;
+  password: string;
+  display_name: string;
+  role: 'admin' | 'volunteer' | 'shelter';
+  shelter_id?: number | null;
+};
+
+export async function createUser(data: NewUserInput) {
+    const email = data.email.trim().toLowerCase();
+    const password_hash = await hashPassword(data.password);
+
+    const [newUser] = await db.insert(users)
+    .values({
+      email,
+      password_hash,
+      display_name: data.display_name.trim(),
+      role: data.role,
+      shelter_id: data.shelter_id ?? null,})
+    .returning(publicUserColumns);
+
     return newUser ?? null;
+}
+
+export async function authenticateUser(email: string, password: string) {
+  const user = await findByEmail(email);
+  if (!user) return null;
+
+  const isValid = await verifyPassword(password, user.password_hash);
+  if (!isValid) return null;
+
+  return {
+    id: user.id,
+    email: user.email,
+    display_name: user.display_name,
+    role: user.role,
+    shelter_id: user.shelter_id,
+    created_at: user.created_at,
+  };
 }
 
 export async function updateUser(id: number, data: Partial<typeof users.$inferInsert>) {
