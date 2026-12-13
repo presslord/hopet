@@ -1,7 +1,9 @@
 import { cookies } from "next/headers";
 import { SignJWT, jwtVerify } from "jose";
 import { findById } from "@/src/lib/db/users";
+import { redirect } from "next/navigation";
 
+// Формирует ключ из SESSION_SECRET для подписи JWT
 function signingKey() {
   const value = process.env.SESSION_SECRET;
   const key = new TextEncoder().encode(value);
@@ -9,6 +11,7 @@ function signingKey() {
   return key;
 }
 
+//Создаёт подписанный JWT-токен сессии
 export async function createSession(userId: string) {
   return new SignJWT({})
     .setProtectedHeader({ alg: "HS256" })
@@ -18,6 +21,7 @@ export async function createSession(userId: string) {
     .sign(signingKey());
 }
 
+// Проверяет и расшифровывает JWT
 export async function readSession(token: string) {
   const key = signingKey();
   try {
@@ -31,6 +35,7 @@ export async function readSession(token: string) {
   }
 }
 
+// Достаёт токен из cookie session, проверяет его и возвращает пользователя из БД
 export async function getCurrentUser() {
   const token = (await cookies()).get("session")?.value;
   if (!token) return null;
@@ -44,6 +49,7 @@ export async function getCurrentUser() {
   return findById(userId);
 }
 
+// Записывает токен в httpOnly-cookie session
 export async function setSessionCookie(token: string) {
   const store = await cookies();
   store.set("session", token, {
@@ -54,3 +60,34 @@ export async function setSessionCookie(token: string) {
     maxAge: 60 * 60 * 24 * 7,
   });
 }
+
+// Гарантирует наличие валидной сессии (или редирект)
+export async function getSession() {
+  const token = (await cookies()).get("session")?.value;
+  if (!token) redirect("/login");
+
+  const session = await readSession(token);
+  if (!session) redirect("/login");
+
+  const userId = Number(session.userId);
+
+  return { userId };
+}
+
+// Возвращает текущего пользователя из БД (или редирект)
+export async function requireUser() {
+  const session = await getSession();
+  const user = await findById(session.userId);
+
+  if (!user) redirect("/login");
+
+  return user;
+}
+
+// Проверка роли (или редирект)
+export async function requireRole(role: string) {
+  const user = await requireUser();
+  if (user.role !== role) redirect("/login"); 
+  return user;
+}
+
