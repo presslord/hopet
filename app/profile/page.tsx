@@ -2,13 +2,17 @@ import ProfileHero from "@/components/profile/ProfileHero";
 import ProfileStats from "@/components/profile/ProfileStats";
 import VolunteerAction from "@/components/profile/VolunteersAction";
 import { profile } from "@/data/profile";
+import { getPublishedShelters } from "@/src/lib/db/shelters";
+import { getCurrentUser } from "@/src/lib/auth/session";
 
-export default function ProfilePage() {
+export default async function ProfilePage() {
+    const shelters = await getPublishedShelters();
+    const user = await getCurrentUser();
     return (
         <div className="space-y-6">
             <ProfileHero profile={profile}/>
             <ProfileStats volunteerDays={profile.volunteerDays} city={profile.city} />
-            <VolunteerAction />
+            <VolunteerAction shelters={shelters} isLogIn = {Boolean(user)}/>
         </div>
     );
 }
