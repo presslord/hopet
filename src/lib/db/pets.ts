@@ -19,26 +19,26 @@ export function createPet(data: typeof pets.$inferInsert) {
 }
 
 // Обновление 
-export function updatePet(id: number, data: Partial <typeof pets.$inferInsert>) {
-  const updated = db.update(pets).set(data).where(eq(pets.id, id)).returning().get();
-  return updated;
+export function updatePet(id: number, shelterId: number, data: Partial <typeof pets.$inferInsert>) {
+  const updated = db.update(pets).set(data).where(and(eq(pets.id, id), eq(pets.shelter_id, shelterId))).returning().get();
+  return updated ?? null;
 }
 
 // Удаление 
-export function deletePet(id: number) {
+export function deletePet(id: number, shelterId: number) {
     const pet = db.select({id: pets.id, status:pets.status})
     .from(pets)
-    .where(eq(pets.id, id))
+    .where(and(eq(pets.id, id), eq(pets.shelter_id, shelterId)))
     .get(); 
     if (!pet) throw new Error("Pet not found");
 
     const applications = getAdoptionApplicationsByPetId(id);
     
     if (applications.length > 0) {
-        const archived = db.update(pets).set({ status: "archived" }).where(eq(pets.id, id)).returning().get();
+        const archived = db.update(pets).set({ status: "archived" }).where(and(eq(pets.id, id), eq(pets.shelter_id, shelterId))).returning().get();
         return archived;
     }
-    const deleted = db.delete(pets).where(eq(pets.id, id)).returning().get();
+    const deleted = db.delete(pets).where(and(eq(pets.id, id), eq(pets.shelter_id, shelterId))).returning().get();
     return deleted;
 }
 
