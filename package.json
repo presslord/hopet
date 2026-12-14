@@ -9,7 +9,8 @@
     "lint": "eslint",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:seed": "tsx src/lib/db/seed.ts"
+    "db:seed": "tsx src/lib/db/seed.ts",
+    "test:permissions": "tsx --test src/lib/db/test/permissions.test.ts"
   },
   "dependencies": {
     "@types/better-sqlite3": "^9.6.0",
