@@ -4,16 +4,19 @@ import Link from "next/link";
 import Image from "next/image";
 import type { MouseEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Pet } from "@/data/pets";
-import { shelters } from "@/data/shelters";
 import { petMedia } from "@/data/pet_media";
 
+import type { getPets } from "@/src/lib/db/pets";
+
+type PetCardItem = ReturnType<typeof getPets>["data"][number];
+
 interface PetCardProps {
-    pet: Pet;
+    item: PetCardItem;
 }
 
-export default function PetCard({ pet }: PetCardProps) {
-    const shelter = shelters.find((item) => item.id === pet.shelter_id);
+export default function PetCard({ item }: PetCardProps) {
+    const pet = item.pet;
+    const shelterName = item.shelterName;
     const router = useRouter();
     const href = `/pets/${pet.id}`;
 
@@ -119,18 +122,12 @@ export default function PetCard({ pet }: PetCardProps) {
         const shelterCard = document.createElement("div");
         shelterCard.className = "pet-open-shelter-card pet-profile-shelter-card";
 
-        if (shelter) {
+        if (shelterName) {
             const shelterInfo = document.createElement("div");
             shelterInfo.className = "pet-open-shelter-info pet-profile-shelter-info";
 
             const avatar = document.createElement("div");
             avatar.className = "pet-profile-shelter-avatar bg-gray-100 shadow-2xl";
-
-            // const avatarImage = document.createElement("img");
-            // avatarImage.src = shelter.avatarImage;
-            // avatarImage.alt = shelter.name;
-            // avatarImage.className = "pet-open-shelter-avatar-image";
-            // avatar.appendChild(avatarImage);
 
             const shelterText = document.createElement("div");
             shelterText.className = "pet-open-shelter-text";
@@ -141,13 +138,9 @@ export default function PetCard({ pet }: PetCardProps) {
 
             const name = document.createElement("h3");
             name.className = "pet-open-shelter-name pet-profile-shelter-name";
-            name.textContent = shelter.name;
+            name.textContent = shelterName;
 
-            const details = document.createElement("p");
-            details.className = "pet-open-shelter-details pet-profile-shelter-details";
-            details.textContent = `${shelter.city}`;
-
-            shelterText.append(label, name, details);
+            shelterText.append(label, name);
             shelterInfo.append(avatar, shelterText);
             shelterCard.append(shelterInfo);
         }
@@ -262,7 +255,7 @@ export default function PetCard({ pet }: PetCardProps) {
                             
                             <div className="absolute inset-0 bg-gradient-to-t from-[#180803] via-[#180803]/20 to-transparent" />
                             <div className="absolute bottom-4 left-4 right-4">
-                            <p className="text-sm text-white/75">{shelter?.city ?? "Город не указан"}</p>
+                            <p className="text-sm text-white/75">{shelterName ?? "Приют не указан"}</p>
                             <h3 className="text-xl font-semibold text-white">{pet.name}</h3>
                             </div>
                         </div>
