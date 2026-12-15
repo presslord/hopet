@@ -105,7 +105,7 @@ export default function PetInfoBlock({ pet, shelter }: PetInfoBlockProps) {
             </div>
         </div>
     </div>
-    <ApplicationModal isOpen={isApplicationOpen} petName={pet.name} shelterName={shelter?.name} onClose={() => setIsApplicationOpen(false)}/>
+    <ApplicationModal isOpen={isApplicationOpen} petId={pet.id} shelterId={shelter?.id ?? 0} petName={pet.name} shelterName={shelter?.name} onClose={() => setIsApplicationOpen(false)}/>
     </>
    );
 }
