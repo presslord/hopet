@@ -34,84 +34,38 @@ export default function LoginPage({
         redirect(state.data.redirectTo);
     }
 
-    const nextPath =
-        typeof next === "string" && !/[\\]/.test(next) ? next : "";
+    const nextPath = typeof next === "string" && !/[\\]/.test(next) ? next : "";
 
     return (
-        <form
-            action={action}
-            className="mx-auto max-w-md space-y-5 rounded-2xl bg-white p-6 shadow-lg"
-        >
+        <form action={action} className="mx-auto max-w-md space-y-5 rounded-2xl bg-white p-6 shadow-lg">
             <h1 className="text-2xl font-bold">Вход в аккаунт</h1>
 
             <input type="hidden" name="next" value={nextPath} />
 
-            {/* Электронная почта */}
             <div>
-                <label
-                    htmlFor="email"
-                    className="mb-2 block text-sm font-medium text-gray-700"
-                >
+                <label htmlFor="email" className="mb-2 block text-sm font-medium text-gray-700">
                     Электронная почта
                 </label>
 
-                <input
-                    ref={emailRef}
-                    id="email"
-                    type="email"
-                    name="email"
-                    autoComplete="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    aria-invalid={Boolean(emailError)}
-                    aria-describedby={emailError ? "email-error" : undefined}
-                    className="mt-2 w-full rounded-xl border p-3"
-                />
+                <input ref={emailRef} id="email" type="email" name="email" autoComplete="email" required value={email}
+                    onChange={(e) => setEmail(e.target.value)} aria-invalid={Boolean(emailError)} aria-describedby={emailError ? "email-error" : undefined}
+                    className="mt-2 w-full rounded-xl border p-3"/>
 
-                {emailError && (
-                    <p
-                        id="email-error"
-                        className="mt-1 text-sm text-red-700"
-                    >
-                        {emailError}
-                    </p>
-                )}
+                {emailError && (<p id="email-error" className="mt-1 text-sm text-red-700">{emailError}</p>)}
             </div>
 
-            {/* Пароль */}
             <div>
-                <label
-                    htmlFor="password"
-                    className="mb-2 block text-sm font-medium text-gray-700"
-                >
+                <label htmlFor="password" className="mb-2 block text-sm font-medium text-gray-700">
                     Пароль
                 </label>
 
                 <div className="relative">
-                    <input
-                        ref={passwordRef}
-                        id="password"
-                        type={showPassword ? "text" : "password"}
-                        name="password"
-                        autoComplete="current-password"
-                        required
-                        aria-invalid={Boolean(passwordError)}
-                        aria-describedby={
-                            passwordError ? "password-error" : undefined
-                        }
-                        className="w-full rounded-xl border p-3 pr-12"
-                    />
+                    <input ref={passwordRef} id="password" type={showPassword ? "text" : "password"} name="password" autoComplete="current-password"
+                        required aria-invalid={Boolean(passwordError)} aria-describedby={passwordError ? "password-error" : undefined}
+                        className="w-full rounded-xl border p-3 pr-12"/>
 
-                    <button
-                        type="button"
-                        onClick={() => setShowPassword(!showPassword)}
-                        aria-label={
-                            showPassword ? "Скрыть пароль" : "Показать пароль"
-                        }
-                        aria-pressed={showPassword}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer text-gray-500"
-                    >
+                    <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? "Скрыть пароль" : "Показать пароль"}
+                        aria-pressed={showPassword} className="absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer text-gray-500">
                         {showPassword ? (
                             <EyeOff size={20} />
                         ) : (
@@ -119,29 +73,13 @@ export default function LoginPage({
                         )}
                     </button>
                 </div>
-
-                {passwordError && (
-                    <p
-                        id="password-error"
-                        className="mt-1 text-sm text-red-700"
-                    >
-                        {passwordError}
-                    </p>
-                )}
+                {passwordError && (<p id="password-error" className="mt-1 text-sm text-red-700">{passwordError}</p>)}
             </div>
 
-            {/* Общая ошибка авторизации */}
-            {state && !state.ok && state.message && (
-                <p role="alert" className="text-sm text-red-700">
-                    {state.message}
-                </p>
-            )}
+            {state && !state.ok && state.message && (<p role="alert" className="text-sm text-red-700">{state.message}</p>)}
 
-            <button
-                type="submit"
-                disabled={pending}
-                className="cursor-pointer inline-flex items-center justify-center rounded-full border border-[#200f09] bg-[#200f09] text-white px-5 py-3 text-sm font-medium transition"
-            >
+            <button type="submit" disabled={pending}
+                className="cursor-pointer inline-flex items-center justify-center rounded-full border border-[#200f09] bg-[#200f09] text-white px-5 py-3 text-sm font-medium transition">
                 {pending ? "Вход..." : "Войти"}
             </button>
         </form>

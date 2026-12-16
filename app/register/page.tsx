@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useActionState, useEffect, useRef } from "react";
@@ -108,7 +107,6 @@ export default function RegisterPage() {
                 )}
 
                 <form action={action} className="mt-6 space-y-4">
-                    {/* Имя или название приюта */}
                     <div>
                         <label htmlFor="register-name"
                             className="mb-2 block text-sm font-medium text-gray-700">
