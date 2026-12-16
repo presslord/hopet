@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 
-interface VolunteerModalProps {isOpen: boolean; onClose: () => void;}
+interface VolunteerModalProps {isOpen: boolean; onClose: () => void; shelters:{id: number; name:string}[];}
 
-export default function VolunteerModal({isOpen, onClose}: VolunteerModalProps) {if(!isOpen) {return null;}
+export default function VolunteerModal({isOpen, onClose, shelters}: VolunteerModalProps) {if(!isOpen) {return null;}
+const spans = ['Уход за животными', 'Хозяйственно-бытовые работы', 'Фотографирование животных', 'Организация проведения мероприятий', 'Заполнение анкет животных', 'Перевозки'];
 return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/45 p-4 backdrop-blur-sm">
         <div className="absolute inset-0" onClick={onClose} aria-hidden="true" />
@@ -45,38 +46,37 @@ return (
                         Выберете приют, которому Вы хотите помочь.
                     </label>
                     <select name="name-shelters" id="application-name-shelters" className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-gray-900">
-                        <option value="1">Надежда</option>
-                        <option value="2">Вера</option>
-                        <option value="3">Любовь</option>
+                        {shelters.map((shelter) => <option key={shelter.id} value={shelter.id}>{shelter.name}</option>)}
                     </select>
                 </div>
 
                 <div>
                     <fieldset className="rounded-2xl border border-gray-200 p-4">
                     <legend className="px-1 text-sm font-medium text-gray-700">Чем бы Вы могли помочь?</legend>
+                    
                     <label className="flex items-start gap-3 rounded-2xl p-1 text-sm text-gray-700">
-                        <input type="checkbox" name="help" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
+                        <input type="checkbox" name="help" value="Уход за животными" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
                         <span>Уход за животными</span>
                     </label>
                     <label className="flex items-start gap-3 rounded-2xl p-1 text-sm text-gray-700">
-                        <input type="checkbox" name="help" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
+                        <input type="checkbox" name="help" value="Хозяйственно-бытовые работы" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
                         <span>Хозяйственно-бытовые работы</span>
                     </label>
 
                     <label className="flex items-start gap-3 rounded-2xl p-1 text-sm text-gray-700">
-                        <input type="checkbox" name="help" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
+                        <input type="checkbox" name="help" value="Фотографирование животных" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
                         <span>Фотографирование животных</span>
                     </label>
                     <label className="flex items-start gap-3 rounded-2xl p-1 text-sm text-gray-700">
-                        <input type="checkbox" name="help" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
+                        <input type="checkbox" name="help" value="Организация проведения мероприятий" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
                         <span>Организация проведения мероприятий</span>
                     </label>
                     <label className="flex items-start gap-3 rounded-2xl p-1 text-sm text-gray-700">
-                        <input type="checkbox" name="help" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
+                        <input type="checkbox" name="help" value="Заполнение анкет животных" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
                         <span>Заполнение анкет животных</span>
                     </label>
                     <label className="flex items-start gap-3 rounded-2xl p-1 text-sm text-gray-700">
-                        <input type="checkbox" name="help" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
+                        <input type="checkbox" name="help" value="Перевозки" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
                         <span>Перевозки</span>
                     </label>
                     </fieldset>
@@ -87,31 +87,31 @@ return (
                     <legend className="px-1 text-sm font-medium text-gray-700">В какие дни недели Вы готовы помогать?</legend>
                     <div className="flex flex-row gap-0.5 flex-wrap">
                     <label className="flex items-start gap-3 rounded-2xl p-1 text-sm text-gray-700">
-                        <input type="checkbox" name="week" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
+                        <input type="checkbox" name="week" value="Пн" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
                         <span>Пн</span>
                     </label>
                     <label className="flex items-start gap-3 rounded-2xl p-1 text-sm text-gray-700">
-                        <input type="checkbox" name="week" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
+                        <input type="checkbox" name="week" value="Вт" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
                         <span>Вт</span>
                     </label>
                     <label className="flex items-start gap-3 rounded-2xl p-1 text-sm text-gray-700">
-                        <input type="checkbox" name="week" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
+                        <input type="checkbox" name="week" value="Ср" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
                         <span>Ср</span>
                     </label>
                     <label className="flex items-start gap-3 rounded-2xl p-1 text-sm text-gray-700">
-                        <input type="checkbox" name="week" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
+                        <input type="checkbox" name="week" value="Чт" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
                         <span>Чт</span>
                     </label>
                     <label className="flex items-start gap-3 rounded-2xl p-1 text-sm text-gray-700">
-                        <input type="checkbox" name="week" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
+                        <input type="checkbox" name="week" value="Пт" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
                         <span>Пт</span>
                     </label>
                     <label className="flex items-start gap-3 rounded-2xl p-1 text-sm text-gray-700">
-                        <input type="checkbox" name="week" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
+                        <input type="checkbox" name="week" value="Сб" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
                         <span>Сб</span>
                     </label>
                     <label className="flex items-start gap-3 rounded-2xl p-1 text-sm text-gray-700">
-                        <input type="checkbox" name="week" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
+                        <input type="checkbox" name="week" value="Вс" className="mt-1 h-4 min-w-4 rounded border-gray-300 text-gray-900 focus:ring-gray-700"/>
                         <span>Вс</span>
                     </label>
                     </div>

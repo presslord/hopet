@@ -1,14 +1,24 @@
-import ProfileHero from "@/components/profile/ProfileHero";
-import ProfileStats from "@/components/profile/ProfileStats";
-import VolunteerAction from "@/components/profile/VolunteersAction";
-import { profile } from "@/data/profile";
+import { redirect } from "next/navigation";
+import { getCurrentUser } from "@/src/lib/auth/session";
 
-export default function ProfilePage() {
-    return (
-        <div className="space-y-6">
-            <ProfileHero profile={profile}/>
-            <ProfileStats volunteerDays={profile.volunteerDays} city={profile.city} />
-            <VolunteerAction />
-        </div>
-    );
+export default async function ProfilePage() {
+    const user = await getCurrentUser();
+
+    if (!user) {
+        redirect("/login");
+    }
+
+    switch (user.role) {
+        case "admin":
+            redirect("/admin");
+
+        case "volunteer":
+            redirect("/volunteer");
+
+        case "shelter":
+            redirect("/shelter");
+
+        default:
+            redirect("/login");
+    }
 }
