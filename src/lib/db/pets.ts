@@ -12,16 +12,19 @@ export interface GetPetsParams {
     limit?: number;
 }
 
+// Создение питомца
 export function createPet(data: typeof pets.$inferInsert) {
   const newPet = db.insert(pets).values(data).returning().get();
   return newPet;
 }
 
+// Обновление 
 export function updatePet(id: number, data: Partial <typeof pets.$inferInsert>) {
   const updated = db.update(pets).set(data).where(eq(pets.id, id)).returning().get();
   return updated;
 }
 
+// Удаление 
 export function deletePet(id: number) {
     const pet = db.select({id: pets.id, status:pets.status})
     .from(pets)
@@ -39,6 +42,7 @@ export function deletePet(id: number) {
     return deleted;
 }
 
+// Получение питомца по id с его фотками
 export function getPetById(id: number) {
     const result = db.select({ pet: pets, shelter: shelters })
     .from(pets)
@@ -57,6 +61,7 @@ export function getPetById(id: number) {
     return { ...result.pet, shelter: result.shelter, media };
 }
 
+// Получение питомцев с фильтрами
 export function getPets({
     species,
     shelterId,
