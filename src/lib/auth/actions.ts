@@ -8,7 +8,7 @@ import { hashPassword } from "@/src/lib/db/password";
 import { shelters, users } from "@/src/lib/db/schema";
 import { authenticateUser, createUser, findByEmail } from "@/src/lib/db/users";
 import { createSession, setSessionCookie } from "@/src/lib/auth/session";
-
+import { redirect } from "next/navigation";
 
 type ActionResult<T> =
   | { ok: true; data: T }
@@ -104,10 +104,11 @@ export async function loginAction(_prevState: ActionResult<AuthData> | null, for
   }
 }
 
-export async function logoutAction(): Promise<ActionResult<null>> {
+export async function logoutAction(): Promise<void> {
   const store = await cookies();
   store.delete({ name: "session", path: "/" });
-  return { ok: true, data: null };
+
+  redirect("/");
 }
 
 export async function registerVolunteerAction(_prevState: ActionResult<AuthData> | null, formData: FormData): Promise<ActionResult<AuthData>> {

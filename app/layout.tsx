@@ -4,6 +4,9 @@ import "./globals.css";
 import Header from "@/components/Header";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import FooterDesktop from "@/components/FooterDesktop";
+import { getCurrentUser } from "@/src/lib/auth/session";
+
+
 
 const unbounded = Unbounded({
   subsets: ['latin'],
@@ -17,23 +20,21 @@ export const metadata: Metadata = {
   description: "",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const user = await getCurrentUser();
   return (
     <html lang="ru">
       <body className={`${unbounded.className} min-h-screen bg-gray-50`}>
-        {/*Шапка*/}
-        <Header />
-        {/* Основное содержимое*/}
+        <Header user={user} />
         <main className="mx-auto w-full mb-22 sm:mb-0 max-w-7xl px-3 py-6 sm:px-6 sm:py-8 lg:px-8">
           {children}          
         </main>
-        {/* Подвал */}
         <FooterDesktop />
-        <MobileBottomNav />
+        <MobileBottomNav user={user}/>
       </body>
     </html>
   );
